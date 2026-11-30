@@ -1,0 +1,568 @@
+{
+ "report": "From a booking form to data theft: inside a MiCollab AWV intrusion",
+ "publisher": "Clearnet Labs",
+ "tlp": "CLEAR",
+ "advisory": "MISA-2026-0012",
+ "indicators": [
+  {
+   "type": "ipv4",
+   "value": "168.100.9.153",
+   "role": "C2: tool download /f/, commands /cmd, output /out, exfiltration /loot (HTTP 80) ; scanner check-in /beat",
+   "first_seen_utc": "2026-11-26T06:16Z",
+   "last_seen_utc": "2026-11-27T09:23Z",
+   "confidence": "high"
+  },
+  {
+   "type": "ipv4",
+   "value": "216.203.20.197",
+   "role": "First-stage C2 for the .awvc poller (/cmd, /out)",
+   "first_seen_utc": "2026-11-26T00:32Z",
+   "last_seen_utc": "2026-11-26T02:15Z",
+   "confidence": "high"
+  },
+  {
+   "type": "cidr",
+   "value": "192.42.116.0/24",
+   "role": "Sign-in, booking and vcs_call injection source (.13 .14 .15 .17 .19 .20 .21 .45 .47 .63 .113); anonymising, shared",
+   "first_seen_utc": "2026-11-25T10:49Z",
+   "last_seen_utc": "2026-11-27T04:46Z",
+   "confidence": "medium"
+  },
+  {
+   "type": "ipv4",
+   "value": "45.13.225.69",
+   "role": "01:55:07 cleanup injection",
+   "first_seen_utc": "2026-11-26T01:55Z",
+   "last_seen_utc": "2026-11-26T01:55Z",
+   "confidence": "high"
+  },
+  {
+   "type": "ipv4",
+   "value": "143.20.185.77",
+   "role": "02:15:58 sweep injection",
+   "first_seen_utc": "2026-11-26T02:15Z",
+   "last_seen_utc": "2026-11-26T02:16Z",
+   "confidence": "high"
+  },
+  {
+   "type": "ipv4",
+   "value": "178.20.55.182",
+   "role": "Created awvprobe personal ID; anonymising",
+   "first_seen_utc": "2026-11-26T00:21Z",
+   "last_seen_utc": "2026-11-26T00:21Z",
+   "confidence": "medium"
+  },
+  {
+   "type": "ipv4",
+   "value": "109.70.100.1",
+   "role": "07:06:15 injection; anonymising",
+   "first_seen_utc": "2026-11-26T07:06Z",
+   "last_seen_utc": "2026-11-26T23:01Z",
+   "confidence": "medium"
+  },
+  {
+   "type": "ipv4",
+   "value": "109.70.100.2",
+   "role": "Restore probes; anonymising",
+   "first_seen_utc": "2026-11-27T00:29Z",
+   "last_seen_utc": "2026-11-27T00:29Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "109.70.100.3",
+   "role": "Booking page loads on restore; anonymising",
+   "first_seen_utc": "2026-11-26T23:25Z",
+   "last_seen_utc": "2026-11-27T00:24Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "185.220.100.243",
+   "role": "Sign-in and booking steps; awvhelp.jsp attempt; anonymising",
+   "first_seen_utc": "2026-11-26T06:16Z",
+   "last_seen_utc": "2026-11-27T00:25Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "171.25.193.37",
+   "role": "Restore probes; anonymising",
+   "first_seen_utc": "2026-11-27T00:29Z",
+   "last_seen_utc": "2026-11-27T00:29Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "171.25.193.77",
+   "role": "Sign-in and booking steps; anonymising",
+   "first_seen_utc": "2026-11-26T06:52Z",
+   "last_seen_utc": "2026-11-26T07:11Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "171.25.193.78",
+   "role": "Sign-in steps; RecordingUtils attempt; anonymising",
+   "first_seen_utc": "2026-11-26T06:39Z",
+   "last_seen_utc": "2026-11-27T00:26Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "171.25.193.79",
+   "role": "Sign-in on restored servers; anonymising",
+   "first_seen_utc": "2026-11-26T21:50Z",
+   "last_seen_utc": "2026-11-26T23:55Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "107.189.8.181",
+   "role": "Session after restore booking; anonymising",
+   "first_seen_utc": "2026-11-26T07:05Z",
+   "last_seen_utc": "2026-11-26T21:52Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "107.189.1.160",
+   "role": "Booking page on restore; anonymising",
+   "first_seen_utc": "2026-11-26T22:20Z",
+   "last_seen_utc": "2026-11-26T22:20Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "89.58.41.156",
+   "role": "Booking page on restored server; anonymising",
+   "first_seen_utc": "2026-11-26T21:51Z",
+   "last_seen_utc": "2026-11-26T21:51Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "84.239.46.144",
+   "role": "RecordingUtils attempt; anonymising",
+   "first_seen_utc": "2026-11-27T00:28Z",
+   "last_seen_utc": "2026-11-27T00:28Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "204.8.96.104",
+   "role": "RecordingUtils attempt",
+   "first_seen_utc": "2026-11-26T23:29Z",
+   "last_seen_utc": "2026-11-26T23:29Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "109.71.252.88",
+   "role": "RecordingUtils attempt",
+   "first_seen_utc": "2026-11-26T23:28Z",
+   "last_seen_utc": "2026-11-26T23:28Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "109.71.252.182",
+   "role": "Booking save on restored server",
+   "first_seen_utc": "2026-11-26T23:00Z",
+   "last_seen_utc": "2026-11-26T23:00Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "109.169.33.163",
+   "role": "Booking save on restored server; anonymising",
+   "first_seen_utc": "2026-11-26T23:00Z",
+   "last_seen_utc": "2026-11-26T23:00Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "139.162.208.30",
+   "role": "Booking save on restored server",
+   "first_seen_utc": "2026-11-26T22:24Z",
+   "last_seen_utc": "2026-11-26T22:24Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "150.40.126.103",
+   "role": "Booking save on restored server",
+   "first_seen_utc": "2026-11-26T23:56Z",
+   "last_seen_utc": "2026-11-26T23:56Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "31.133.0.235",
+   "role": "Sign-in on restored server",
+   "first_seen_utc": "2026-11-26T22:20Z",
+   "last_seen_utc": "2026-11-26T22:20Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "109.237.27.11",
+   "role": "Request on restored server",
+   "first_seen_utc": "2026-11-26T23:30Z",
+   "last_seen_utc": "2026-11-26T23:30Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "13.140.168.109",
+   "role": "upload_new_docs file-name injection",
+   "first_seen_utc": "2026-11-26T09:15Z",
+   "last_seen_utc": "2026-11-26T09:49Z",
+   "confidence": "high"
+  },
+  {
+   "type": "ipv4",
+   "value": "23.234.72.68",
+   "role": "upload_new_docs file-name injection",
+   "first_seen_utc": "2026-11-26T09:55Z",
+   "last_seen_utc": "2026-11-26T11:56Z",
+   "confidence": "high"
+  },
+  {
+   "type": "ipv4",
+   "value": "204.76.203.204",
+   "role": "Version-page survey; published by Accenture APEX Labs (hunt from 2026-11-06)",
+   "first_seen_utc": "2026-11-20T17:28Z",
+   "last_seen_utc": "2026-11-26T22:14Z",
+   "confidence": "medium"
+  },
+  {
+   "type": "ipv4",
+   "value": "91.210.109.234",
+   "role": "Rival address named in cleanup script; not seen in traffic",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "45.150.109.247",
+   "role": "Rival address named in cleanup script; not seen in traffic",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "194.165.16.159",
+   "role": "Rival address named in cleanup script; not seen in traffic",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "low"
+  },
+  {
+   "type": "url-pattern",
+   "value": "/awcuser/cgi-bin/vcs_call?...legid=$( (echo <b64>|base64 -d)|sh )",
+   "role": "Command injection",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "url-pattern",
+   "value": "/awcuser/cgi-bin/upload_new_docs",
+   "role": "File-name command injection (POST)",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "url-pattern",
+   "value": "/portal/awvhelp.jsp?c=",
+   "role": "Command attempt",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "url-pattern",
+   "value": "/npm-pwg/dwr/exec/RecordingUtils.installRecordingFile.dwr",
+   "role": "Command attempt (POST from internet)",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "url-pattern",
+   "value": "/cmd?i=<id>&h=<host>&u=<user>",
+   "role": "Poller command request",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "url-pattern",
+   "value": "/out?i=<id>&h=<host>&u=<user>",
+   "role": "Poller output post",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "url-pattern",
+   "value": "/loot?i=<ip>&t=<s1|s2|files|files2>&e=tgz",
+   "role": "Exfiltration",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "url-pattern",
+   "value": "/f/master.sh /f/s1.sh /f/s2.sh /f/scan2.sh /f/scan3.sh /f/tch.sh",
+   "role": "Tool download",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "user-agent",
+   "value": "curl/8.14.1",
+   "role": "vcs_call cleanup commands; survey address",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "low"
+  },
+  {
+   "type": "user-agent",
+   "value": "Mozilla/5.0",
+   "role": "Bare string used by vcs_call tooling",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "low"
+  },
+  {
+   "type": "path",
+   "value": "/var/spool/cron/www",
+   "role": "Persistence (runs .awvc every minute)",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "path",
+   "value": "/tmp/.awvc ; /usr/awc/data/.awvc ; /var/tmp/.awvc",
+   "role": "Poller (hash differs per victim: file embeds the victim address)",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "path",
+   "value": "/tmp/.awvo.*",
+   "role": "Poller output staging",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "path",
+   "value": "/tmp/.awvm ; /tmp/s1.sh ; /tmp/s2.sh ; /tmp/.s2.sh ; /tmp/s3.sh ; /tmp/.ns2.sh ; /tmp/.ns3q ; /tmp/.f2.sh ; /tmp/.t.sh",
+   "role": "Scripts",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "path",
+   "value": "/tmp/s1_<ip>/ ; /tmp/s2_<ip>/ ; /tmp/s3_<ip>/ ; /tmp/f2_<ip>/ ; /tmp/.ns3_scan_<ip>.txt",
+   "role": "Staging folders and scan output",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "path",
+   "value": "/tmp/.k0343 ; /tmp/.k1384",
+   "role": "Attempted setuid bash copies",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "path",
+   "value": "/home/e-smith/awc/slides/{k*.sh,o*.txt,zzres.txt,zscan_*.txt,p*.shtml}",
+   "role": "Upload-path artefacts owned by www",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "string",
+   "value": "V3ilAccess!2026",
+   "role": "Password targeted for rotation in user_profile and LDAP",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "medium"
+  },
+  {
+   "type": "string",
+   "value": "AwvEject!",
+   "role": "Replacement password prefix",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "medium"
+  },
+  {
+   "type": "string",
+   "value": "awv-persist",
+   "role": "SSH key tag kept by cleanup",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "medium"
+  },
+  {
+   "type": "string",
+   "value": "awvprobe ; awvpoc",
+   "role": "Personal ID and legid test value",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "medium"
+  },
+  {
+   "type": "string",
+   "value": "conference.wizard@local.host + subject awvp[0-9a-f]{6}",
+   "role": "Bookings made by the tooling",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "medium"
+  },
+  {
+   "type": "sha256",
+   "value": "86e5b8856f71ffee1f565d5071eb29c81069e59a1519d74bb37e6c07a722ef1e",
+   "role": "www crontab",
+   "first_seen_utc": "2026-11-26",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "sha256",
+   "value": "861f4abec98a03aee11d148ef4dd96e1fb9c6562e8c8d359e3eee20d76441e15",
+   "role": "/tmp/.awvm (master.sh)",
+   "first_seen_utc": "2026-11-26",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "sha256",
+   "value": "e24c8c160ff952306f4b2e9b2a47ecfd91df91d3793dce1e75262b80bbc22c3f",
+   "role": "/tmp/.ns2.sh (scan2.sh)",
+   "first_seen_utc": "2026-11-26",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "sha256",
+   "value": "504e469628eaa82b51d3b28a4778f412d2c38b3fac168facbc3e7e773c48f06e",
+   "role": "/tmp/s1.sh",
+   "first_seen_utc": "2026-11-26",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "sha256",
+   "value": "4dd000667a365341fcfed797bf38bc4543fb89c2badecf2b1d52f2de6e920086",
+   "role": "/tmp/s3.sh",
+   "first_seen_utc": "2026-11-26",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "sha256",
+   "value": "83f054abfe9bc23784bf7ee2c5dcba84cfadfbde726ee2547ff4c9e9e4e7686c",
+   "role": "/tmp/.ns3q (scan3.sh)",
+   "first_seen_utc": "2026-11-26",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "sha256",
+   "value": "aa24fc900aa1b720cfe512cb0379bdd6e5487cecd86d58e6663882a3d8902a61",
+   "role": "/tmp/.f2.sh",
+   "first_seen_utc": "2026-11-26",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "sha256",
+   "value": "7b388617b1bbb36630ee7c71d5c1614c94b942bf328bc0bbefee64c2370bc47e",
+   "role": "/tmp/s2.sh, /tmp/.s2.sh",
+   "first_seen_utc": "2026-11-26",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "sha256",
+   "value": "b1986505e18c4454bf006e66ea5d18db9d16f161d2bcfb93c1b9a8b27098f50c",
+   "role": "slides/*.shtml SSI probe",
+   "first_seen_utc": "2026-11-26",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "sha256",
+   "value": "89a37b5ebe318d7b81b14811fb211f6ca83cf16478b2be2ec95457fc8847268e",
+   "role": "slides/k7483.sh",
+   "first_seen_utc": "2026-11-26",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "sha256",
+   "value": "262f53e80a7223aac727c7ba67fe55476f8bc3d8d28c741f9e20f08754cc053e",
+   "role": "slides/k7356.sh",
+   "first_seen_utc": "2026-11-26",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "ipv4",
+   "value": "194.165.16.156",
+   "role": "POSTs to /axis2-AWC/services/AWC_Commands, refused (403); same /24 as rival address 194.165.16.159; not attributed",
+   "first_seen_utc": "2026-11-23T17:27Z",
+   "last_seen_utc": "2026-11-23T17:28Z",
+   "confidence": "low"
+  },
+  {
+   "type": "ipv4",
+   "value": "185.233.166.156",
+   "role": "POST to /axis2-AWC/services/AWC_Commands, refused (403); not attributed",
+   "first_seen_utc": "2026-11-25T06:20Z",
+   "last_seen_utc": "2026-11-25T06:20Z",
+   "confidence": "low"
+  },
+  {
+   "type": "url-pattern",
+   "value": "/beat?h=<ip>",
+   "role": "Scanner check-in",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "high"
+  },
+  {
+   "type": "string",
+   "value": "S1_LAUNCHED_ ; MSTR- ; RSCAN- ; EGR- ; S2V3",
+   "role": "Script markers",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "medium"
+  },
+  {
+   "type": "path",
+   "value": "/tmp/.awvintel/cleanup.log ; /usr/awc/data/.awvres",
+   "role": "Cleanup log and result file",
+   "first_seen_utc": "",
+   "last_seen_utc": "",
+   "confidence": "medium"
+  }
+ ]
+}

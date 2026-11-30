@@ -1,0 +1,71 @@
+type,value,role,first_seen_utc,last_seen_utc,confidence
+ipv4,168.100.9.153,"C2: tool download /f/, commands /cmd, output /out, exfiltration /loot (HTTP 80) ; scanner check-in /beat",2026-11-26T06:16Z,2026-11-27T09:23Z,high
+ipv4,216.203.20.197,"First-stage C2 for the .awvc poller (/cmd, /out)",2026-11-26T00:32Z,2026-11-26T02:15Z,high
+cidr,192.42.116.0/24,"Sign-in, booking and vcs_call injection source (.13 .14 .15 .17 .19 .20 .21 .45 .47 .63 .113); anonymising, shared",2026-11-25T10:49Z,2026-11-27T04:46Z,medium
+ipv4,45.13.225.69,01:55:07 cleanup injection,2026-11-26T01:55Z,2026-11-26T01:55Z,high
+ipv4,143.20.185.77,02:15:58 sweep injection,2026-11-26T02:15Z,2026-11-26T02:16Z,high
+ipv4,178.20.55.182,Created awvprobe personal ID; anonymising,2026-11-26T00:21Z,2026-11-26T00:21Z,medium
+ipv4,109.70.100.1,07:06:15 injection; anonymising,2026-11-26T07:06Z,2026-11-26T23:01Z,medium
+ipv4,109.70.100.2,Restore probes; anonymising,2026-11-27T00:29Z,2026-11-27T00:29Z,low
+ipv4,109.70.100.3,Booking page loads on restore; anonymising,2026-11-26T23:25Z,2026-11-27T00:24Z,low
+ipv4,185.220.100.243,Sign-in and booking steps; awvhelp.jsp attempt; anonymising,2026-11-26T06:16Z,2026-11-27T00:25Z,low
+ipv4,171.25.193.37,Restore probes; anonymising,2026-11-27T00:29Z,2026-11-27T00:29Z,low
+ipv4,171.25.193.77,Sign-in and booking steps; anonymising,2026-11-26T06:52Z,2026-11-26T07:11Z,low
+ipv4,171.25.193.78,Sign-in steps; RecordingUtils attempt; anonymising,2026-11-26T06:39Z,2026-11-27T00:26Z,low
+ipv4,171.25.193.79,Sign-in on restored servers; anonymising,2026-11-26T21:50Z,2026-11-26T23:55Z,low
+ipv4,107.189.8.181,Session after restore booking; anonymising,2026-11-26T07:05Z,2026-11-26T21:52Z,low
+ipv4,107.189.1.160,Booking page on restore; anonymising,2026-11-26T22:20Z,2026-11-26T22:20Z,low
+ipv4,89.58.41.156,Booking page on restored server; anonymising,2026-11-26T21:51Z,2026-11-26T21:51Z,low
+ipv4,84.239.46.144,RecordingUtils attempt; anonymising,2026-11-27T00:28Z,2026-11-27T00:28Z,low
+ipv4,204.8.96.104,RecordingUtils attempt,2026-11-26T23:29Z,2026-11-26T23:29Z,low
+ipv4,109.71.252.88,RecordingUtils attempt,2026-11-26T23:28Z,2026-11-26T23:28Z,low
+ipv4,109.71.252.182,Booking save on restored server,2026-11-26T23:00Z,2026-11-26T23:00Z,low
+ipv4,109.169.33.163,Booking save on restored server; anonymising,2026-11-26T23:00Z,2026-11-26T23:00Z,low
+ipv4,139.162.208.30,Booking save on restored server,2026-11-26T22:24Z,2026-11-26T22:24Z,low
+ipv4,150.40.126.103,Booking save on restored server,2026-11-26T23:56Z,2026-11-26T23:56Z,low
+ipv4,31.133.0.235,Sign-in on restored server,2026-11-26T22:20Z,2026-11-26T22:20Z,low
+ipv4,109.237.27.11,Request on restored server,2026-11-26T23:30Z,2026-11-26T23:30Z,low
+ipv4,13.140.168.109,upload_new_docs file-name injection,2026-11-26T09:15Z,2026-11-26T09:49Z,high
+ipv4,23.234.72.68,upload_new_docs file-name injection,2026-11-26T09:55Z,2026-11-26T11:56Z,high
+ipv4,204.76.203.204,Version-page survey; published by Accenture APEX Labs (hunt from 2026-11-06),2026-11-20T17:28Z,2026-11-26T22:14Z,medium
+ipv4,91.210.109.234,Rival address named in cleanup script; not seen in traffic,,,low
+ipv4,45.150.109.247,Rival address named in cleanup script; not seen in traffic,,,low
+ipv4,194.165.16.159,Rival address named in cleanup script; not seen in traffic,,,low
+url-pattern,/awcuser/cgi-bin/vcs_call?...legid=$( (echo <b64>|base64 -d)|sh ),Command injection,,,high
+url-pattern,/awcuser/cgi-bin/upload_new_docs,File-name command injection (POST),,,high
+url-pattern,/portal/awvhelp.jsp?c=,Command attempt,,,high
+url-pattern,/npm-pwg/dwr/exec/RecordingUtils.installRecordingFile.dwr,Command attempt (POST from internet),,,high
+url-pattern,/cmd?i=<id>&h=<host>&u=<user>,Poller command request,,,high
+url-pattern,/out?i=<id>&h=<host>&u=<user>,Poller output post,,,high
+url-pattern,/loot?i=<ip>&t=<s1|s2|files|files2>&e=tgz,Exfiltration,,,high
+url-pattern,/f/master.sh /f/s1.sh /f/s2.sh /f/scan2.sh /f/scan3.sh /f/tch.sh,Tool download,,,high
+user-agent,curl/8.14.1,vcs_call cleanup commands; survey address,,,low
+user-agent,Mozilla/5.0,Bare string used by vcs_call tooling,,,low
+path,/var/spool/cron/www,Persistence (runs .awvc every minute),,,high
+path,/tmp/.awvc ; /usr/awc/data/.awvc ; /var/tmp/.awvc,Poller (hash differs per victim: file embeds the victim address),,,high
+path,/tmp/.awvo.*,Poller output staging,,,high
+path,/tmp/.awvm ; /tmp/s1.sh ; /tmp/s2.sh ; /tmp/.s2.sh ; /tmp/s3.sh ; /tmp/.ns2.sh ; /tmp/.ns3q ; /tmp/.f2.sh ; /tmp/.t.sh,Scripts,,,high
+path,/tmp/s1_<ip>/ ; /tmp/s2_<ip>/ ; /tmp/s3_<ip>/ ; /tmp/f2_<ip>/ ; /tmp/.ns3_scan_<ip>.txt,Staging folders and scan output,,,high
+path,/tmp/.k0343 ; /tmp/.k1384,Attempted setuid bash copies,,,high
+path,"/home/e-smith/awc/slides/{k*.sh,o*.txt,zzres.txt,zscan_*.txt,p*.shtml}",Upload-path artefacts owned by www,,,high
+string,V3ilAccess!2026,Password targeted for rotation in user_profile and LDAP,,,medium
+string,AwvEject!,Replacement password prefix,,,medium
+string,awv-persist,SSH key tag kept by cleanup,,,medium
+string,awvprobe ; awvpoc,Personal ID and legid test value,,,medium
+string,conference.wizard@local.host + subject awvp[0-9a-f]{6},Bookings made by the tooling,,,medium
+sha256,86e5b8856f71ffee1f565d5071eb29c81069e59a1519d74bb37e6c07a722ef1e,www crontab,2026-11-26,,high
+sha256,861f4abec98a03aee11d148ef4dd96e1fb9c6562e8c8d359e3eee20d76441e15,/tmp/.awvm (master.sh),2026-11-26,,high
+sha256,e24c8c160ff952306f4b2e9b2a47ecfd91df91d3793dce1e75262b80bbc22c3f,/tmp/.ns2.sh (scan2.sh),2026-11-26,,high
+sha256,504e469628eaa82b51d3b28a4778f412d2c38b3fac168facbc3e7e773c48f06e,/tmp/s1.sh,2026-11-26,,high
+sha256,4dd000667a365341fcfed797bf38bc4543fb89c2badecf2b1d52f2de6e920086,/tmp/s3.sh,2026-11-26,,high
+sha256,83f054abfe9bc23784bf7ee2c5dcba84cfadfbde726ee2547ff4c9e9e4e7686c,/tmp/.ns3q (scan3.sh),2026-11-26,,high
+sha256,aa24fc900aa1b720cfe512cb0379bdd6e5487cecd86d58e6663882a3d8902a61,/tmp/.f2.sh,2026-11-26,,high
+sha256,7b388617b1bbb36630ee7c71d5c1614c94b942bf328bc0bbefee64c2370bc47e,"/tmp/s2.sh, /tmp/.s2.sh",2026-11-26,,high
+sha256,b1986505e18c4454bf006e66ea5d18db9d16f161d2bcfb93c1b9a8b27098f50c,slides/*.shtml SSI probe,2026-11-26,,high
+sha256,89a37b5ebe318d7b81b14811fb211f6ca83cf16478b2be2ec95457fc8847268e,slides/k7483.sh,2026-11-26,,high
+sha256,262f53e80a7223aac727c7ba67fe55476f8bc3d8d28c741f9e20f08754cc053e,slides/k7356.sh,2026-11-26,,high
+ipv4,194.165.16.156,"POSTs to /axis2-AWC/services/AWC_Commands, refused (403); same /24 as rival address 194.165.16.159; not attributed",2026-11-23T17:27Z,2026-11-23T17:28Z,low
+ipv4,185.233.166.156,"POST to /axis2-AWC/services/AWC_Commands, refused (403); not attributed",2026-11-25T06:20Z,2026-11-25T06:20Z,low
+url-pattern,/beat?h=<ip>,Scanner check-in,,,high
+string,S1_LAUNCHED_ ; MSTR- ; RSCAN- ; EGR- ; S2V3,Script markers,,,medium
+path,/tmp/.awvintel/cleanup.log ; /usr/awc/data/.awvres,Cleanup log and result file,,,medium

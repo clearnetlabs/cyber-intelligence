@@ -1,0 +1,42 @@
+title: MiCollab AWV vcs_call legid command injection
+id: 9950a4e1-7161-49ba-bb66-c414b4e6cb2e
+status: experimental
+author: Clearnet Labs
+logsource: { category: webserver }
+detection:
+  sel_uri:  { cs-uri-stem|endswith: '/awcuser/cgi-bin/vcs_call' }
+  sel_legid: { cs-uri-query|contains|all: [ 'legid=', 'base64' ] }
+  condition: sel_uri and sel_legid
+level: critical
+---
+title: MiCollab AWV awvhelp.jsp or RecordingUtils command attempt
+id: 54572e45-7132-4e0d-97b5-73b0b6799cc0
+status: experimental
+author: Clearnet Labs
+logsource: { category: webserver }
+detection:
+  sel_help: { cs-uri-stem|endswith: '/portal/awvhelp.jsp', cs-uri-query|startswith: 'c=' }
+  sel_rec:  { cs-uri-stem|endswith: '/npm-pwg/dwr/exec/RecordingUtils.installRecordingFile.dwr' }
+  condition: sel_help or sel_rec
+level: high
+---
+title: MiCollab AWV slides folder read-back of command output
+id: 95b8bb64-107e-488e-970b-d89d127f55e6
+status: experimental
+author: Clearnet Labs
+logsource: { category: webserver }
+detection:
+  sel: { cs-uri-stem|re: '^/awc/slides/(o\d+|k\d+|zzres|zscan_.*)\.txt$' }
+  sel_shtml: { cs-uri-stem|re: '^/awc/slides/p[0-9a-f]{8,9}\.shtml$' }
+  condition: sel or sel_shtml
+level: high
+---
+title: MiCollab poller or exfiltration over HTTP
+id: a26e92b9-df15-488a-8fc4-506427dcd037
+status: experimental
+author: Clearnet Labs
+logsource: { category: proxy }
+detection:
+  sel: { c-uri|re: '/(cmd|out)\?i=[^&]+(&h=[^&]+&u=)?|/loot\?i=[^&]+&t=(s1|s2|files|files2)|/beat\?h=|/f/(master|s1|s2|scan2|scan3|tch)\.sh' }
+  condition: sel
+level: critical
