@@ -69,3 +69,6 @@ ipv4,185.233.166.156,"POST to /axis2-AWC/services/AWC_Commands, refused (403); n
 url-pattern,/beat?h=<ip>,Scanner check-in,,,high
 string,S1_LAUNCHED_ ; MSTR- ; RSCAN- ; EGR- ; S2V3,Script markers,,,medium
 path,/tmp/.awvintel/cleanup.log ; /usr/awc/data/.awvres,Cleanup log and result file,,,medium
+url-pattern,"/awcuser/cgi-bin/vcs_conf_schedule (POST answered with about 990 B, then a new file requested in /awc/slides/)",Assessed command injection through the dial-list upload,2026-11-26T09:20Z,2026-11-26T09:55Z,moderate
+string,Rejected unauthenticated DWR exec request to /npm-pwg/dwr/exec/RecordingUtils.installRecordingFile.dwr,NuPoint /usr/vm/log/pwg/current: refused recording-endpoint attempt,2026-11-26T23:27Z,2026-11-27T00:28Z,high
+string,Rejected DWR request with malicious parameters,NuPoint /usr/vm/log/pwg/current: refused recording-endpoint probe (not attributed),2026-11-14T16:54Z,2026-11-14T16:54Z,moderate
